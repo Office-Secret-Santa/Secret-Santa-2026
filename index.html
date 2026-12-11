@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Office Secret Santa 2026</title>
+<meta name="claude:search" content="A festive Secret Santa draw for an office group of 33. Tap your name, open a gift box and a confetti reveal shows who you are buying for. Budget up to INR 500, draw by 13 December, exchange on 16 December at the 16th floor reception. The organizer has a passcode-protected master list of the whole draw.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg1:#fff4ec;--bg2:#ffe0d6;--card:#ffffffee;--ink:#3a1c1c;--mute:#85605c;--line:#f0c9c0;--red:#c8372d;--red2:#9e1f1a;--gold:#f2b134;--green:#1f7a4d;--chip:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1b0f12;--bg2:#2d1318;--card:#2a181cee;--ink:#fbeee9;--mute:#c4a29c;--line:#573036;--red:#ee5a4b;--red2:#c8372d;--gold:#f6c453;--green:#4fc58a;--chip:#341d22}}
+:root[data-theme="dark"]{--bg1:#1b0f12;--bg2:#2d1318;--card:#2a181cee;--ink:#fbeee9;--mute:#c4a29c;--line:#573036;--red:#ee5a4b;--red2:#c8372d;--gold:#f6c453;--green:#4fc58a;--chip:#341d22}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0,var(--bg2),var(--bg1) 60%) fixed;color:var(--ink);font:16px/1.5 "Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+#snow span{position:absolute;top:-30px;animation:fall linear infinite;opacity:.7}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+main{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:22px 16px 48px}
+header{text-align:center;margin-bottom:14px}
+.hat{font-size:54px;display:inline-block;animation:wob 3s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-8deg) scale(1.06)}}
+h1{font:700 32px/1.1 Georgia,"Times New Roman",serif;margin:4px 0 2px;color:var(--red)}
+.tag{color:var(--mute);margin:0}
+.info{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.chip{background:var(--chip);border:1px dashed var(--gold);border-radius:99px;padding:5px 13px;font-size:14px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px #c8372d1a;backdrop-filter:blur(4px)}
+h2{font:700 20px Georgia,serif;margin:0 0 10px}
+.grid{display:flex;flex-wrap:wrap;gap:8px}
+.name{font:inherit;color:var(--ink);background:var(--chip);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;transition:.15s}
+.name:hover{transform:translateY(-2px) rotate(-1deg);border-color:var(--red)}
+button.main{font:inherit;font-weight:700;color:#fff;border:0;border-radius:12px;padding:11px 20px;background:linear-gradient(var(--red),var(--red2));cursor:pointer;box-shadow:0 4px 0 var(--red2)}
+button.main:active{transform:translateY(3px);box-shadow:none}
+button.ghost{font:inherit;color:var(--red);background:transparent;border:1.5px solid var(--red);border-radius:12px;padding:10px 18px;cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+input{width:100%;font:inherit;color:var(--ink);padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--chip)}
+.stage{height:290px;position:relative;display:flex;justify-content:center;align-items:flex-end;cursor:pointer}
+.gift{position:relative;width:170px;height:150px;animation:shake 1.8s ease-in-out infinite}
+.opened .gift{animation:none}
+@keyframes shake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-4deg)}85%{transform:rotate(4deg)}}
+.body{position:absolute;bottom:0;width:100%;height:110px;background:linear-gradient(90deg,var(--red),#e2574b 50%,var(--red));border-radius:6px}
+.body:before{content:"";position:absolute;left:50%;margin-left:-14px;width:28px;height:100%;background:var(--gold)}
+.lid{position:absolute;top:0;left:-8px;width:calc(100% + 16px);height:44px;background:linear-gradient(90deg,var(--red2),var(--red) 50%,var(--red2));border-radius:6px;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .7s}
+.lid:before{content:"";position:absolute;left:50%;margin-left:-14px;width:28px;height:100%;background:var(--gold)}
+.lid:after{content:"🎀";position:absolute;left:50%;top:-30px;margin-left:-20px;font-size:38px}
+.opened .lid{transform:translate(70px,-150px) rotate(35deg);opacity:0}
+.result{position:absolute;bottom:80px;left:50%;width:min(300px,86%);margin-left:min(-150px,-43%);text-align:center;background:var(--chip);border:2px dashed var(--gold);border-radius:16px;padding:14px;transform:translateY(80px) scale(.4);opacity:0;transition:.7s cubic-bezier(.3,1.5,.5,1) .3s;pointer-events:none}
+.opened .result{transform:translateY(-30px) scale(1);opacity:1}
+.result small{display:block;color:var(--mute);font-size:13px}
+.result b{display:block;font:700 28px/1.2 Georgia,serif;color:var(--red)}
+.tip{text-align:center;color:var(--mute);margin:4px 0 0;font-size:14px}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:5}
+select{width:100%;font:inherit;color:var(--ink);padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--chip)}
+.scene{position:fixed;left:0;right:0;bottom:0;height:44vh;min-height:230px;z-index:0;pointer-events:none}
+.scene svg{width:100%;height:100%;display:block}
+.garland{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:56px;z-index:2;pointer-events:none}
+.garland svg{width:100%;height:100%;display:block}
+.garland circle{animation:tw 1.6s ease-in-out infinite}
+.garland circle:nth-of-type(2n){animation-delay:.5s}.garland circle:nth-of-type(3n){animation-delay:1s}
+@keyframes tw{50%{opacity:.35}}
+main{padding-top:40px}
+.mute{color:var(--mute)}.err{color:var(--red)}
+#fixbox td,#fixbox th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+a.q{color:var(--mute);font-size:13px;cursor:pointer;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){#snow{display:none}*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div><canvas id="cf"></canvas>
+<div class="garland" aria-hidden="true"><svg viewBox="0 0 800 56" preserveAspectRatio="none"><path d="M0 8 Q100 50 200 8 T400 8 T600 8 T800 8" stroke="#2a6b45" stroke-width="3" fill="none"/><circle cx="50" cy="24" r="5" fill="#f6c453"/><circle cx="100" cy="29" r="5" fill="#ee5a4b"/><circle cx="150" cy="24" r="5" fill="#4fc58a"/><circle cx="250" cy="24" r="5" fill="#f6c453"/><circle cx="300" cy="29" r="5" fill="#ee5a4b"/><circle cx="350" cy="24" r="5" fill="#4fc58a"/><circle cx="450" cy="24" r="5" fill="#f6c453"/><circle cx="500" cy="29" r="5" fill="#ee5a4b"/><circle cx="550" cy="24" r="5" fill="#4fc58a"/><circle cx="650" cy="24" r="5" fill="#f6c453"/><circle cx="700" cy="29" r="5" fill="#ee5a4b"/><circle cx="750" cy="24" r="5" fill="#4fc58a"/></svg></div>
+<div class="scene" aria-hidden="true"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice"><defs><symbol id="t" viewBox="0 0 60 100"><rect x="26" y="88" width="8" height="12" fill="#6b4226"/><polygon points="30,8 10,38 50,38" fill="#2a8a58"/><polygon points="30,26 6,64 54,64" fill="#1f7a4d"/><polygon points="30,50 2,90 58,90" fill="#17603c"/><circle cx="30" cy="6" r="5" fill="#f6c453"/><circle cx="22" cy="60" r="3" fill="#f2b134"/><circle cx="38" cy="78" r="3" fill="#ee5a4b"/><circle cx="28" cy="38" r="2.5" fill="#fff"/><circle cx="15" cy="82" r="2.5" fill="#fff"/></symbol><symbol id="g" viewBox="0 0 40 40"><rect y="16" width="40" height="24" rx="2" fill="currentColor"/><rect x="17" y="16" width="6" height="24" fill="#f2b134"/><path d="M20 16C8 2 2 14 20 16C38 14 32 2 20 16Z" fill="#f2b134"/></symbol></defs><circle cx="90" cy="60" r="26" fill="#fff6d8" opacity=".85"/><path d="M0 215Q200 160 400 205T800 190V300H0Z" fill="#dfe9f2"/><use href="#t" x="20" y="105" width="70" height="117"/><use href="#t" x="90" y="130" width="50" height="84"/><use href="#t" x="640" y="100" width="76" height="127"/><use href="#t" x="710" y="125" width="56" height="93"/><path d="M0 258Q250 215 480 252T800 238V300H0Z" fill="#ffffff"/><use href="#g" x="560" y="236" width="46" height="46" style="color:#c8372d"/><use href="#g" x="600" y="248" width="34" height="34" style="color:#1f7a4d"/><use href="#g" x="150" y="240" width="40" height="40" style="color:#2f6fd0"/><use href="#g" x="188" y="254" width="30" height="30" style="color:#c8372d"/><g transform="translate(300 205)"><circle cx="0" cy="58" r="26" fill="#fff" stroke="#cfdbe6"/><circle cx="0" cy="22" r="19" fill="#fff" stroke="#cfdbe6"/><circle cx="-6" cy="18" r="2.2" fill="#222"/><circle cx="6" cy="18" r="2.2" fill="#222"/><polygon points="0,23 16,27 0,29" fill="#f28a1e"/><rect x="-14" y="-2" width="28" height="6" fill="#222"/><rect x="-9" y="-18" width="18" height="17" fill="#222"/><rect x="-19" y="36" width="38" height="6" rx="3" fill="#c8372d"/></g><g transform="translate(480 232)" fill="none" stroke-width="7" stroke-linecap="round"><path d="M0 50V12Q0-6 14-6T28 12" stroke="#fff"/><path d="M0 50V12Q0-6 14-6T28 12" stroke="#c8372d" stroke-dasharray="7 9"/></g></svg></div>
+<main>
+<header><div class="hat">🎅</div><h1>Office Secret Santa</h1><p class="tag">Pull your chit. Keep it secret. Spread the joy.</p></header>
+<div class="info"><span class="chip">💰 Up to ₹500</span><span class="chip">📅 16 December</span><span class="chip">📍 16th Floor Reception</span><span class="chip">⏳ Draw by 13 Dec</span></div>
+<div id="user" class="card"></div>
+<p class="tip">🤫 Keep it secret, and please pick only your own name.<br>🕵️ Add a small clue with your gift so they can guess who you are!</p>
+<p class="tip"><a class="q" id="fix">Organizer view</a></p>
+<div id="fixbox" class="card" hidden></div>
+</main>
+<script>
+(function(){
+var P=JSON.parse(atob("eyJuYW1lcyI6IFsiQWRpdHlhIE11bGF5IiwgIkFrYW5rc2hhIFJvbnkiLCAiQWtzaGF5IFNvbmRrYXIiLCAiQXl1c2hpIFNyaXZhc3RhdmEiLCAiQmlub3kgQ2hlcmlhbiIsICJEZXZhc2hyZWUgQW5qYW5rYXIiLCAiSGVtYSBUaGV0ZSIsICJIaXRlc2ggTmFyaXlhIiwgIkthamFsIE5hdmFsZSIsICJLYW1hbCBKb3NoaSIsICJNYXl1cmkgUmF0aG9yZSIsICJOYXlhbiBEaHVtYWwiLCAiTmVoYSBUaG9yYXQiLCAiTnVwdXIgUGF0aWwiLCAiUHJhbWlsYSBSYXRob3JlIiwgIlByYXRpayBOYWlrIiwgIlJhZGhhIFNhbmRoYSIsICJSb2hhbiBBbWJlcmthciIsICJTYWNoaW4gQmFtbmF3YXQiLCAiU2FlZSBSZXBhbCIsICJTYWdhciBCaGF3YXIiLCAiU2FsaWwgVmlqYXlhbiIsICJTYW1ydWRkaGkgUGF0aWwiLCAiU2FuZGVlcCBOYW5kYW53YXIiLCAiU2F1ZGFtaW5pIEthcnVuIiwgIlNoaXNoaXIgWWFkd2FkZSIsICJTaG9iaGl0IEJoYXRpYSIsICJTaHJ1dGkgV2Fya2UiLCAiU3J1c2h0aSBEZXNocGFuZGUiLCAiVGFuaXNoa2EgU2hpcmtlIiwgIlRlamVuZHJhIEt1bGthcm5pIiwgIlZhaXNoYWxpIFNoYWgiLCAiVmlwdWwgUmFvIl0sICJlIjogeyJQcmFtaWxhIFJhdGhvcmUiOiB7InMiOiAiK0JRUE10STV4VDhBK1djRldjVC9HQT09IiwgImkiOiAiL1JOb3RLT1ZGSm9aYTJTRiIsICJjIjogIlp0eWdDV3cyaFFoRzJHYnQvWmdUSzhxK3VoWGVQMGpJUW1nNFlkTT0ifSwgIkFrYW5rc2hhIFJvbnkiOiB7InMiOiAiS21JNDRlNEsyaWp0MTRYaWtCNkRwdz09IiwgImkiOiAiZTI3OGJpcWJONTI3UTVyZiIsICJjIjogIjBTK1F2L2F4ZnA0bW96cEszMGNUUGtvdW5iMEhZdWYzSnB2d29HaDAifSwgIlRlamVuZHJhIEt1bGthcm5pIjogeyJzIjogIi9MMmJjUEdnVFNEcUxocnRjeXFHSGc9PSIsICJpIjogIkhWSXB6SjBVSk5XV3krSU0iLCAiYyI6ICJLUjhraERkYWNNWm1XdERJM051MjZXMllTUGFVbEs4cWh5bz0ifSwgIkhlbWEgVGhldGUiOiB7InMiOiAiWXVDY3Jua3lpNytIcU5YRllwOFVnQT09IiwgImkiOiAiam9tMy9zb09mRnprSmlKTyIsICJjIjogIkZoazNzUDFTZUpoY0xsMDNQOTZaVDZpRDMrZlgzczc5M09EUXpnPT0ifSwgIkthamFsIE5hdmFsZSI6IHsicyI6ICJwUDMzcmlQKzluMk9sYTFacWllVVVRPT0iLCAiaSI6ICJ3aFJWOXJHNE1yVFY3czBSIiwgImMiOiAiWG14TVhNdU4yRCt6UHhra0xPSnY5QkhWV00zd281cmp1K09GIn0sICJOdXB1ciBQYXRpbCI6IHsicyI6ICJvNlBxZTFnS2tPU25pRjhHRzlrRlNBPT0iLCAiaSI6ICIrbWIyZkcwTG5OZFJXcEZIIiwgImMiOiAibUNQekVSUnNkMmJWc1hZRE9IeDIwQSs4Uy9ic2tSelUveTZUeXQrTWZnPT0ifSwgIlNoaXNoaXIgWWFkd2FkZSI6IHsicyI6ICJWSVpSRXo2cEdQaE41OHBLVUMvZDZnPT0iLCAiaSI6ICJueEVLUVY0d2Z1UUJOQjJtIiwgImMiOiAiN3VDbkUwVFd5RkdmSEJPVWl3dkxWTjBOZlo5OFZkTlBTWThWIn0sICJQcmF0aWsgTmFpayI6IHsicyI6ICI1RGV4UnlDMzFmNGhzemRpdHZVT2dRPT0iLCAiaSI6ICJlQjNva280YUIyeUJoQUcyIiwgImMiOiAiaEtFa3gwSzJWMWxURGZla2d5V0Q3ZjB1NC8vMUM2Y0Y2U2FRZ09RZDhSNXoifSwgIlNydXNodGkgRGVzaHBhbmRlIjogeyJzIjogIlcwVWRlcXIwRnkwY0E4eURaQmxFamc9PSIsICJpIjogIlJrUFB6VTduQmhyZWt6cWkiLCAiYyI6ICJmUFR1SW5OZUs5TWpDKyt6Lytxajl6bW9BemF3eUVkU2ZRNCt4c1NPSkE9PSJ9LCAiU2FtcnVkZGhpIFBhdGlsIjogeyJzIjogIkoyMVhxRUlXSitlMm9oeGV1OGwvV1E9PSIsICJpIjogIjhGVHhuR1N2Vi9GWjVPUUoiLCAiYyI6ICJqL2xHYjhuQnhHR3RCdnREMDNOeUZIQ3doQ25LamtLQUErUW4ifSwgIkthbWFsIEpvc2hpIjogeyJzIjogIitFU3VHMHpYbjBNc0pyNXRPLzgxM3c9PSIsICJpIjogInl0amlocnVKdFhoNGs4WEciLCAiYyI6ICJzaSsveWFEaWZLa0p0UXRPRHNDKytGUnpEMHQ5MlplQU1LaEhNSnBnMkE9PSJ9LCAiQXl1c2hpIFNyaXZhc3RhdmEiOiB7InMiOiAiOGQ2c2dIWFc3VndwY2ZVUk8xUEg4UT09IiwgImkiOiAiMHZYT28xWjdPY3JzeVBpMiIsICJjIjogIk4xUXRvNzBINHp5a1JISC9xY0xJU3R0STJXa1hPeVZ6cWptaVlRPT0ifSwgIlNhZ2FyIEJoYXdhciI6IHsicyI6ICJLTDRTVkw3NlFvVDFaRGdvR3UvZFNBPT0iLCAiaSI6ICI0L3dSWTlxSVdxcWtIMXlLIiwgImMiOiAiTEpIQlVYb0xHR2N6SWJCUFlkVXhBYlJ6LzhlNE1zR0J3aTJsU0E9PSJ9LCAiQWRpdHlhIE11bGF5IjogeyJzIjogInpIaWJkN0lWVGFESjF5c0ZXOERtNkE9PSIsICJpIjogIlhJUnVlYTYxVDBHMXM1czMiLCAiYyI6ICIzY3VVYldHQ1Z3a1FCaXBHdzIvS25YYzcwSlBxSXlXN3I1bmZ0ckJLam15NzdRPT0ifSwgIkRldmFzaHJlZSBBbmphbmthciI6IHsicyI6ICJVY0VycWNVVFYwSEJnQ2h4WkFjMWJ3PT0iLCAiaSI6ICJTbWsrUXNTRUlsemd5clIxIiwgImMiOiAiRy9SUVRzeHd1SE5VT0U3WVZ6MUdLRGc3U2VrOE1BUlovbGN2OGIwPSJ9LCAiQmlub3kgQ2hlcmlhbiI6IHsicyI6ICJXdGIvbHQzZ3JrQ3VlK0xYUkFZOXdRPT0iLCAiaSI6ICIxR3BZWmFpSXAvQUxyTmw3IiwgImMiOiAiSllkaGRvN2JjeUdTWEE1ZVQxL3NiMEE2Vy9DL2NkTS9rdz09In0sICJWaXB1bCBSYW8iOiB7InMiOiAiZWpFNmltcjk5RHpUczRJeUxHcWY3dz09IiwgImkiOiAicFdHWlB0bGpqUTZTK0FiQiIsICJjIjogInd2Z3lQZlNkVGRJaENYTlF2VGpxd3dQWExvR0E0Nkwrek10cHZnPT0ifSwgIk5heWFuIERodW1hbCI6IHsicyI6ICI4Y2VGeWVEbDBMcVdiTXNIUmRuRGxRPT0iLCAiaSI6ICJCckEwbXR4M3hOSjAzSXNLIiwgImMiOiAiTy93UWVRMXlvNXlhZzRWRXU5UXI2eE9iekVkak1yeEQwREFxVGc5WCJ9LCAiUm9oYW4gQW1iZXJrYXIiOiB7InMiOiAiUU1wSmZWUnM3cThnZ1I1VnROLzU2Zz09IiwgImkiOiAicTNFVTlwS2dwRnp5Mk5GUiIsICJjIjogImJVc1VxOFNkalNVVnRVSVc5c3BCS2U5N2lINDJuNmI5Ym02ZXVnPT0ifSwgIlJhZGhhIFNhbmRoYSI6IHsicyI6ICJCbmpZbjRJYlM2czNTb3Fjc0RhWWx3PT0iLCAiaSI6ICJvRE9mTXp6andra2lFazBjIiwgImMiOiAiSTY0ck9ON1Vac25mTVNCeDRWU2tLN3Jjb3RibEo0S1VkNlR6WVJFPSJ9LCAiU2FsaWwgVmlqYXlhbiI6IHsicyI6ICJHOWtsV28vV0VTNVBZRzFWL0lsVndBPT0iLCAiaSI6ICJjbWxWZndVMlNyNVdsTkM5IiwgImMiOiAiS0R0eHlXZTlKTk9XMlQ1a2hDOW82MWlaa2c3KzJQL2k5S2doR2dRTVhlbkcifSwgIlNhbmRlZXAgTmFuZGFud2FyIjogeyJzIjogIlNlZlRvY2pLdi9mUVFaZis4MFNRdnc9PSIsICJpIjogInlqT2lJcUVmcU14SnR2eGsiLCAiYyI6ICI0azhvODJVazRxQktlYWR3NHVkd0MvWDNoSVlNalFocTdWZ0pXUjRYIn0sICJBa3NoYXkgU29uZGthciI6IHsicyI6ICJTaC9hZ04xK3VBRUN5NkpkSWdUNE5BPT0iLCAiaSI6ICJSeWJEV0N4YmFhNXhLUHZyIiwgImMiOiAiZDFDdERaWW14UXYwQ2cyY3Fvajd3UlZ2NktBZFQrTTl4RnBPUFE9PSJ9LCAiU2hydXRpIFdhcmtlIjogeyJzIjogIjNheUEvOFZZRE03eUtHQXkxaG50bHc9PSIsICJpIjogIkR1TzhiWTZhTDVCNUxHeUUiLCAiYyI6ICJtUmpOSk5QU3cvZDh2L3JIaFdOREJiL1U5OWphNXBPNGNuVEhBcEZMcXpBMCJ9LCAiTWF5dXJpIFJhdGhvcmUiOiB7InMiOiAiRHl2cG5YNmhQTnd6MkxTdnVzYVl1QT09IiwgImkiOiAiRUc5c3hBSXF0WmUyb2phZSIsICJjIjogIm9keEp4WUViSWUvOFpLWEwvRDlNZFpzTWNJK0V3NjEyZ09abDZBSlBSQT09In0sICJUYW5pc2hrYSBTaGlya2UiOiB7InMiOiAiUzNMbXZNdHJ4dnk5NTU0cThrNmlzZz09IiwgImkiOiAiNjFTZXVMM3F4VTRPQmRHOSIsICJjIjogIlBiYkEzWEpEQVhwdzNCNW02OURoTzRwaUNwZGVRUWJsaHVrPSJ9LCAiU2FlZSBSZXBhbCI6IHsicyI6ICJxL080R1FqOWw4TktXT0ZhR0M2Ym1nPT0iLCAiaSI6ICI3T3pRQTQrai9lRkFreWJKIiwgImMiOiAiRWZPRTFyOGs1bk5oZHRxVFlHZEtYS0hldk5JU1pmZmFsckRTZFhnPSJ9LCAiSGl0ZXNoIE5hcml5YSI6IHsicyI6ICJSK3RvN1hoQi96dG1iSkZuei9FeG5BPT0iLCAiaSI6ICIzRUJIU2ZqdzhxZjU1L1VZIiwgImMiOiAiZHh2RnpsYVVTVk9DQndHNFNIN3E2KzcySEhCNFIwcmRKOTBZTFN2byJ9LCAiU2hvYmhpdCBCaGF0aWEiOiB7InMiOiAiYzV0SDBlMlh3UzdqRHBGa1NVVUIxdz09IiwgImkiOiAiZ1hYZ0l6UTB3ZzFzN0ZKeCIsICJjIjogImpXVlpXTUN4MU50eGFVMFRLdUJ6TzFLcUY2ZEtyWllubGhJWEhSOWUxQT09In0sICJTYWNoaW4gQmFtbmF3YXQiOiB7InMiOiAiVktTbnY2UmxEdDF6cU9EWWx2RlR5dz09IiwgImkiOiAiRDdSUkpWYmhvUHkybm9ubyIsICJjIjogIjN4bnZPZGpkcFZDSVlUN2RrckE1Q0RkVUF5RTUvK3pwR04xYiJ9LCAiTmVoYSBUaG9yYXQiOiB7InMiOiAiaVJ4T1VYWm9tOTlTSmcwWVV3L2dkQT09IiwgImkiOiAib3FBc1MvL1dGVnFSV0J4SCIsICJjIjogIlVQUHpXdW1yZ1I5Njl6V0RrM3hUVWlpRks1L0l6UThZcExFVVVwY1ltUT09In0sICJTYXVkYW1pbmkgS2FydW4iOiB7InMiOiAiaWNUdTludkdJQ1FSRCtvM210cDcwQT09IiwgImkiOiAiaFJmNWtNWExvR3VWV0RBdyIsICJjIjogIk1HWXpvUFJ4QVpJeC80czVzcHpEUDNqa0N4QnIrTmEvR1hESkYvOD0ifSwgIlZhaXNoYWxpIFNoYWgiOiB7InMiOiAiWWNqcmtMS3hSRERHRjREaXZtQXpWdz09IiwgImkiOiAiMVpDck95MExLY1Z3U3ZBeSIsICJjIjogIkJ5dGMyVkppYTkwQWYyU2ZKYWdkZ3N6aE9DOGt5SnR0RllrS091WWl5UlQwIn19fQ==")),NAMES=P.names,E=P.e,HASH="f7cd259f755b40470d3828b2d5c51b6d5d30acf7aa7ecf6d393dfe785d6e7c40";
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var mem={};
+function get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}}
+function set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}
+function del(k){try{localStorage.removeItem(k)}catch(e){delete mem[k]}}
+function u8(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+async function decrypt(name){
+  var e=E[name],te=new TextEncoder();
+  var km=await crypto.subtle.importKey("raw",te.encode(name+"|ss26"),"PBKDF2",false,["deriveKey"]);
+  var k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u8(e.s),iterations:100000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+  var p=await crypto.subtle.decrypt({name:"AES-GCM",iv:u8(e.i)},k,u8(e.c));
+  return new TextDecoder().decode(p);
+}
+// snow
+(function(){var s=$("snow"),f=["❄","❅","✦","❆"];for(var i=0;i<26;i++){var x=document.createElement("span");x.textContent=f[i%4];x.style.left=Math.random()*100+"%";x.style.fontSize=(10+Math.random()*16)+"px";x.style.animationDuration=(8+Math.random()*10)+"s";x.style.animationDelay=(-Math.random()*14)+"s";x.style.color=i%5?"#fff":"#f2b134";x.style.textShadow="0 0 4px #c8372d55";s.appendChild(x)}})();
+// confetti
+function confetti(){
+  var c=$("cf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  var cols=["#c8372d","#f2b134","#1f7a4d","#ffffff","#ee5a4b"],ps=[];
+  for(var i=0;i<140;i++)ps.push({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*14,vy:-Math.random()*15-4,r:Math.random()*6+3,c:cols[i%5],a:Math.random()*6});
+  var t=0;(function f(){x.clearRect(0,0,c.width,c.height);ps.forEach(function(p){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(++t<150)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})();
+}
+var picked="";
+function view(){
+  var me=get("ss26_name"),h="";
+  if(me&&E[me]){
+    h='<h2>Hi '+esc(me)+'! 🎁</h2><div class="stage" id="stage"><div class="gift"><div class="body"></div><div class="lid"></div></div><div class="result"><small>You are Secret Santa for</small><b id="rn">…</b></div></div><p class="tip" id="hint">Tap the gift to open it</p>';
+    $("user").innerHTML=h;
+    var st=$("stage"),done=false;
+    st.onclick=async function(){
+      if(done)return;done=true;
+      try{var r=await decrypt(me);$("rn").textContent=r}catch(e){$("rn").textContent="Oops, try reloading";done=false;return}
+      st.classList.add("opened");$("hint").textContent="🤫 Shh… keep it secret until 16 Dec!";setTimeout(confetti,350);
+    };
+    return;
+  }
+  if(picked){
+    h='<h2>Are you '+esc(picked)+'?</h2><p class="mute">Once you confirm, this device is locked to your name so nobody else can open your gift.</p><div class="row"><button class="main" id="yes">Yes, that’s me 🎄</button><button class="ghost" id="no">Go back</button></div>';
+  }else{
+    h='<h2>Find your name</h2><select id="pick"><option value="">Select your name…</option>'+NAMES.map(function(n){return '<option value="'+esc(n)+'">'+esc(n)+'</option>'}).join("")+'</select>';
+  }
+  $("user").innerHTML=h;
+  Array.prototype.forEach.call($("user").querySelectorAll("[data-n]"),function(b){b.onclick=function(){picked=b.getAttribute("data-n");view()}});
+  var sel=$("pick");if(sel)sel.onchange=function(){if(sel.value){picked=sel.value;view()}};
+  var y=$("yes");if(y)y.onclick=function(){set("ss26_name",picked);view()};
+  var n=$("no");if(n)n.onclick=function(){picked="";view()};
+}
+async function sha(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+$("fix").onclick=function(){
+  var b=$("fixbox");b.hidden=false;
+  b.innerHTML='<h2>Organizer</h2><p class="mute">Enter the passcode to see the full master list.</p><input id="pw" type="password" placeholder="Passcode" autocomplete="off"><div class="row"><button class="main" id="ok">Unlock</button></div><p id="pe" class="err"></p>';
+  $("ok").onclick=async function(){
+    var ok=false;try{ok=(await sha($("pw").value))===HASH}catch(e){}
+    if(!ok){$("pe").textContent="Wrong passcode.";return}
+    var rows="";for(var i=0;i<NAMES.length;i++){var n=NAMES[i],r="?";try{r=await decrypt(n)}catch(e){}rows+='<tr><td>'+(i+1)+'</td><td>'+esc(n)+'</td><td><b>'+esc(r)+'</b></td></tr>'}
+    b.innerHTML='<h2>Master list ('+NAMES.length+' participants)</h2><p class="mute">Everyone gives one gift and receives one. Nobody has themselves.</p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%"><tr><th>#</th><th>Giver</th><th>Gifts to</th></tr>'+rows+'</table></div><div class="row"><button class="ghost" id="clr">Clear name lock on this device</button></div>';
+    $("clr").onclick=function(){del("ss26_name");picked="";view();$("clr").textContent="Cleared ✓"};
+  };
+};
+view();
+})();
+</script>
+</body>
+</html>
